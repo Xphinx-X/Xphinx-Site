@@ -10,7 +10,8 @@
                   (it becomes  #/writing/your-slug  )
         title   — the headline
         date    — "YYYY-MM-DD"  (newest posts are listed first automatically)
-        tags    — lowercase words in [ square brackets ], e.g. ["notes", "web"]
+        tags    — words in [ square brackets ], shown as written and turned
+                  into filter chips, e.g. ["Gaming", "Solution", "Issue"]
         excerpt — one or two sentences shown in the lists
         body    — the article itself, written as HTML between the backticks.
                   Allowed: <p> <h2> <h3> <ul> <ol> <li> <blockquote> <em>
@@ -21,7 +22,33 @@
    the ARTICLES list below and it appears on the writing page instantly.
    ========================================================================== */
 
-const ARTICLES = [];
+const ARTICLES = [
+  {
+    slug: "everything-about-nte",
+    title: "Everything about NTE",
+    date: "2026-12-12",
+    tags: ["Gaming", "Review", "Mobile"],
+    excerpt: "This Thread is everything about NTE my thoughts, findings anything and everything",
+    body: `
+      <p><strong>This Thread is everything about NTE my thoughts, findings anything and everything</strong></p>
+      <p>Date: 12/12/2026</p>
+      <p>The first cool thing I noticed is that the download screen also changes according to the time of day. At night, it looks like nighttime, and during the day, it changes to daytime. It's as if the game is changing its visuals according to the real-world time. Btw, I noticed that when it comes to downloading game resources, NetEase Games does a good job. They let you play the game while downloading resources in the background, and you can even choose which resources to download and which ones to skip. For example, in Where Winds Meet, it lets me play the first mission and then asks me to download the next resource pack to continue playing. It's not like NTE, where I can't even play or try the game without downloading 34 GB of resources first. I also played Racing Master, which is from NetEase, and its downloading system is the same as WWM's. Okay, I played NTE for about 30 minutes, and it was lagging. The graphics were even worse than PUBG's, and the animations were glitching during action scenes (action scenes were pretty good). I couldn't enjoy the fights as much because of the low FPS. The game even showed a "Low FPS detected" notice, which makes sense, I guess my mobile's processor is probably not powerful enough to handle it. Well, I'm going to delete it and try Zenless Zone Zero, which I had planned to try after this. I know I only played it for a few minutes before deciding to delete it, but I don't want to ruin my experience of a good game by playing it with my cheap mobile's limited graphics capabilities. Even though WWM's graphics looked pretty good compared to NTE's. Btw, the total storage this game took up was 38 GB.</p>
+      <p>Time to try Zenless Zone Zero!</p>
+    `
+  },
+  {
+    slug: "nte-fix-insufficient-storage-android",
+    title: "Neverness to Everness (NTE); Fix the Insufficient Storage Issue on Android",
+    date: "2026-12-12",
+    tags: ["Gaming", "Solution", "Issue", "Android"],
+    excerpt: "I was facing this issue even though I had 30 GB of free space, but it took 40 GB of storage to download the files, which were about 34 GB in size.",
+    body: `
+      <p>I was facing this issue even though I had 30 GB of free space, but it took 40 GB of storage to download the files, which were about 34 GB in size. So, free up at least 40 GB of space for it to start downloading the files.</p>
+      <p>If you ask ChatGPT about this, it tells you that it requires 20 GB of free storage, which is wrong. This is because it provides information from the NTE FAQ, which lists 20 GB of free storage as a requirement for Android. However, I think that FAQ is outdated by now, so don't believe that. As of today's date, it requires at least 40 GB of free space.</p>
+      <p>Currently, it is downloading about 34 GB of data, but I'm not sure if it will even work after downloading everything because ChatGPT told me that my mobile's processor doesn't meet the requirements listed in the official FAQ. However, I know that the FAQ is outdated, so let's see if this works or not. I will write a follow-up message to share update about this.</p>
+    `
+  }
+];
 
 /* ==========================================================================
    SHARED THINGS — the linklog

@@ -262,7 +262,7 @@
   };
 
   /* --- writing archive: search + tag filter, grouped by year -------------- */
-  let activeTag = "all";
+  let activeTags = [];
   let query = "";
 
   const allTags = () => {
@@ -271,15 +271,17 @@
     return [...set].sort();
   };
 
+  const isTagOn = (t) => (t === "all" ? activeTags.length === 0 : activeTags.includes(t));
+
   const renderTagChips = () => {
     const box = $("#tagChips");
     if (!box) return;
     box.innerHTML = ["all"].concat(allTags())
-      .map(
-        (t) =>
-          '<button type="button" class="chip chip-btn' + (t === activeTag ? " is-active" : "") +
-          '" data-tag="' + esc(t) + '" aria-pressed="' + (t === activeTag) + '">' + esc(t) + "</button>"
-      )
+      .map((t) => {
+        const on = isTagOn(t);
+        return '<button type="button" class="chip chip-btn' + (on ? " is-active" : "") +
+          '" data-tag="' + esc(t) + '" aria-pressed="' + on + '">' + esc(t) + "</button>";
+      })
       .join("");
   };
 
@@ -304,7 +306,7 @@
 
     const q = query.trim().toLowerCase();
     const posts = POSTS.filter((p) => {
-      const inTag = activeTag === "all" || p.tags.includes(activeTag);
+      const inTag = !activeTags.length || p.tags.some((t) => activeTags.includes(t));
       const inText =
         !q ||
         (p.title + " " + p.excerpt + " " + p.tags.join(" ")).toLowerCase().includes(q);
@@ -590,7 +592,14 @@
     tagChips.addEventListener("click", (e) => {
       const btn = e.target.closest("[data-tag]");
       if (!btn) return;
-      activeTag = btn.dataset.tag;
+      const tag = btn.dataset.tag;
+      if (tag === "all") {
+        activeTags = [];
+      } else {
+        const i = activeTags.indexOf(tag);
+        if (i === -1) activeTags.push(tag);
+        else activeTags.splice(i, 1);
+      }
       renderWriting();
     });
   }
