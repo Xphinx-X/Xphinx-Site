@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xphinx — Home</title>
+  <meta name="description" content="Xphinx — my home on the web. Welcome to my space." />
+  <meta name="theme-color" content="#f5f1e6" id="metaTheme" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <script>
+    /* Set theme + prefs before first paint so there is no flash.
+       KEEP IN SYNC with the [data-theme] blocks in styles.css and
+       the buttons in #themeMenu below. */
+    (function () {
+      var themes = ['paper','ink','amoled','tokyo','cappuccino','gruvbox','dracula','nord','solar','liquid-glass','mint-glass'];
+      try {
+        var t = localStorage.getItem('xphinx-theme');
+        if (themes.indexOf(t) === -1) {
+          t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'ink' : 'paper';
+        }
+        document.documentElement.dataset.theme = t;
+        var s = JSON.parse(localStorage.getItem('xphinx-settings') || '{}');
+        if (s.motion === 'off') document.documentElement.dataset.motion = 'off';
+        if (s.invert === 'on') document.documentElement.dataset.invert = 'on';
+        var z = Number(s.size);
+        if (z >= 70 && z <= 140 && z !== 100) document.documentElement.style.zoom = String(z / 100);
+      } catch (e) {
+        document.documentElement.dataset.theme = 'paper';
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="splash-active">
+  <noscript>
+    <style>
+      .splash { display: none; }
+      body.splash-active .corner-controls,
+      body.splash-active main { visibility: visible; }
+      .splash-active .home-hero > * { animation-play-state: running; }
+    </style>
+  </noscript>
+
+  <div class="splash" id="splash">
+    <div class="splash-inner">
+      <h1 class="splash-title"><span class="x">X</span>phinx</h1>
+      <p class="splash-sub">I share stuff here — tools, finds, anything — and write articles sometimes. It's <em>all about me</em>.</p>
+    </div>
+  </div>
+
+  <div class="corner-controls" id="cornerControls">
+    <button class="square-btn" id="settingsBtn" aria-label="Settings" aria-expanded="false" title="Settings">
+      <span class="st-glyph" aria-hidden="true"><i></i><i></i><i></i></span>
+    </button>
+    <button class="square-btn" id="themeMenuBtn" aria-label="Change colour theme" aria-haspopup="true" aria-expanded="false" title="Change theme">
+      <span class="tt-grid" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <div class="theme-menu" id="themeMenu" hidden role="group" aria-label="Colour themes">
+      <button class="theme-opt" type="button" data-theme="paper"><span class="sw" data-sw="paper"><i></i></span>paper</button>
+      <button class="theme-opt" type="button" data-theme="ink"><span class="sw" data-sw="ink"><i></i></span>ink</button>
+      <button class="theme-opt" type="button" data-theme="amoled"><span class="sw" data-sw="amoled"><i></i></span>amoled</button>
+      <button class="theme-opt" type="button" data-theme="tokyo"><span class="sw" data-sw="tokyo"><i></i></span>tokyo night</button>
+      <button class="theme-opt" type="button" data-theme="cappuccino"><span class="sw" data-sw="cappuccino"><i></i></span>cappuccino</button>
+      <button class="theme-opt" type="button" data-theme="gruvbox"><span class="sw" data-sw="gruvbox"><i></i></span>gruvbox</button>
+      <button class="theme-opt" type="button" data-theme="dracula"><span class="sw" data-sw="dracula"><i></i></span>dracula</button>
+      <button class="theme-opt" type="button" data-theme="nord"><span class="sw" data-sw="nord"><i></i></span>nord</button>
+      <button class="theme-opt" type="button" data-theme="solar"><span class="sw" data-sw="solar"><i></i></span>solarized</button>
+      <button class="theme-opt" type="button" data-theme="liquid-glass"><span class="sw" data-sw="liquid-glass"><i></i></span>liquid glass</button>
+      <button class="theme-opt" type="button" data-theme="mint-glass"><span class="sw" data-sw="mint-glass"><i></i></span>mint glass</button>
+    </div>
+  </div>
+
+  <div class="settings-page" id="settingsPage" hidden>
+    <div class="settings-panel" role="dialog" aria-modal="true" aria-label="Settings">
+      <div class="set-head">
+        <span class="set-head-title">Settings</span>
+        <button class="square-btn" id="settingsClose" aria-label="Close settings" title="Close">
+          <span class="x-glyph" aria-hidden="true"></span>
+        </button>
+      </div>
+      <div class="set-row">
+        <div class="set-meta">
+          <span class="set-label">Animations</span>
+          <p class="set-desc">Enable page transitions and reveal animations.</p>
+        </div>
+        <div class="set-control">
+          <button class="switch" id="motionToggle" role="switch" aria-checked="true" aria-label="Toggle animations"><span class="sw-knob"></span></button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="set-meta">
+          <span class="set-label">Invert</span>
+          <p class="set-desc">Flip the glass themes (mint &amp; liquid) to light day-time mode.</p>
+        </div>
+        <div class="set-control">
+          <button class="switch" id="invertToggle" role="switch" aria-checked="false" aria-label="Toggle invert"><span class="sw-knob"></span></button>
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="set-meta">
+          <span class="set-label">Size</span>
+          <p class="set-desc">Zoom the whole site — smaller or bigger.</p>
+        </div>
+        <div class="set-control">
+          <input class="size-slider" id="sizeSlider" type="range" min="70" max="140" step="5" value="100" aria-label="Website size">
+          <output class="size-val" id="sizeVal">100%</output>
+        </div>
+      </div>
+      <div class="set-row">
+        <div class="set-meta">
+          <span class="set-label">About</span>
+          <p class="set-desc">Xphinx — tools, finds, and articles. It's all about me. Version 2.0</p>
+        </div>
+        <div class="set-control"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progressBar" hidden></div>
+
+  <main id="main" tabindex="-1">
+    <section class="hero" data-view="home">
+      <div class="home-hero">
+        <h1 class="space-title">Welcome to my space</h1>
+        <nav class="hero-grid" aria-label="Site sections">
+          <a href="#/shared">Shared</a>
+          <a href="#/writing">Writing</a>
+          <a href="#/now">Now</a>
+          <a href="#/about">About</a>
+        </nav>
+      </div>
+    </section>
+
+    <section class="page" data-view="writing" hidden>
+      <header class="page-head">
+        <a class="back-link" href="#/">← home</a>
+        <p class="page-tag">the archive</p>
+        <h1>Writing</h1>
+        <p class="view-sub"><span class="count" id="postCount"></span></p>
+      </header>
+      <div class="controls">
+        <input class="search" id="searchInput" type="search" placeholder="Search the archive…" aria-label="Search articles by title, excerpt or tag">
+        <div class="tag-row" id="tagChips" role="group" aria-label="Filter articles by tag"></div>
+      </div>
+      <div class="post-list" id="postList"></div>
+      <noscript><p class="empty">JavaScript is off, so the archive can't render.</p></noscript>
+    </section>
+
+    <section class="page" data-view="article" hidden>
+      <div id="articleBox"></div>
+    </section>
+
+    <section class="page" data-view="shared" hidden>
+      <header class="page-head">
+        <a class="back-link" href="#/">← home</a>
+        <p class="page-tag">odds &amp; ends</p>
+        <h1>Shared things</h1>
+        <p class="view-sub">Links, quotes, finds and small notes — too short for an article, too good not to pass on.</p>
+      </header>
+      <div class="shared-list" id="sharedList"></div>
+    </section>
+
+    <section class="page" data-view="now" hidden>
+      <header class="page-head">
+        <a class="back-link" href="#/">← home</a>
+        <h1>Now</h1>
+        <p class="view-sub">What I'm up to these days — <em>updated October 2026</em>.</p>
+      </header>
+      <div class="now-board" id="nowGrid"></div>
+      <noscript><p class="empty">JavaScript is off, so the live list can't render.</p></noscript>
+    </section>
+
+    <section class="page" data-view="completed" hidden>
+      <header class="page-head">
+        <a class="back-link" href="#/now">← now</a>
+        <p class="page-tag">the ledger</p>
+        <h1>Completed</h1>
+        <p class="view-sub"><span class="count" id="completedCount"></span></p>
+      </header>
+      <div class="done-board" id="completedList"></div>
+      <noscript><p class="empty">JavaScript is off, so the list can't render.</p></noscript>
+    </section>
+
+    <section class="page" data-view="music" hidden>
+      <header class="page-head">
+        <a class="back-link" href="#/about">← about</a>
+        <p class="page-tag">on repeat</p>
+        <h1>Music Archive</h1>
+        <p class="view-sub"><span class="count" id="musicCount"></span></p>
+      </header>
+      <div class="music-board" id="musicList"></div>
+      <noscript><p class="empty">JavaScript is off, so the archive can't render.</p></noscript>
+    </section>
+
+    <section class="page" data-view="about" hidden>
+      <header class="page-head">
+        <a class="back-link" href="#/">← home</a>
+        <p class="page-tag">who's asking</p>
+        <h1>About</h1>
+      </header>
+      <div class="prose about-prose">
+        <p>I'm Xphinx — the kind of person who keeps half a dozen projects going at once, opens forty tabs "for later".</p>
+        <p>There's no single theme here, on purpose. One week it might be a long article about something I've been chewing on; the next, a link I couldn't keep to myself. If you came looking for a niche, the niche is curiosity.</p>
+        <h2>All pages</h2>
+        <ul class="link-list">
+          <li><a href="#/writing">Writing</a><span class="link-hint"> — long-form posts</span></li>
+          <li><a href="#/shared">Shared</a><span class="link-hint"> — links &amp; small finds</span></li>
+          <li><a href="#/now">Now</a><span class="link-hint"> — what I'm up to</span></li>
+          <li><a href="#/completed">Completed</a><span class="link-hint"> — everything I've finished watching</span></li>
+          <li><a href="#/music">Music Archive</a><span class="link-hint"> — songs I've had on repeat</span></li>
+        </ul>
+        <h2>Say hello</h2>
+        <ul class="link-list">
+          <li><a href="mailto:thexphinx@gmail.com">Email</a><span class="link-hint"> — the reliable way</span></li>
+          <li><a href="https://github.com/Xphinx-X">GitHub</a><span class="link-hint"> — code and experiments</span></li>
+        </ul>
+        <p class="fine">If something here made you think, I'd genuinely like to hear about it. Don't be a stranger.</p>
+      </div>
+    </section>
+
+    <section class="hero" data-view="404" hidden>
+      <p class="page-tag loose">error 404</p>
+      <h1 class="home-title">Lost in the desert.</h1>
+      <p class="lede">Even the sphinx has no riddle for this page — it simply doesn't exist. But the desert has roads back.</p>
+      <div class="btn-row">
+        <a class="btn btn-solid" href="#/">back home</a>
+        <a class="btn btn-ghost" href="#/writing">browse writing</a>
+      </div>
+    </section>
+  </main>
+
+  <script src="articles.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
