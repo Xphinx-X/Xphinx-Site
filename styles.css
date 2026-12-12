@@ -1074,9 +1074,8 @@ body.intro-done .home-hero > * {
 .now-foot a { color: var(--accent); text-decoration: none; border-bottom: 1px solid var(--line); }
 .now-foot a:hover { color: var(--ink); border-color: var(--ink); }
 
-/* ---------- completed — the ledger / music — the archive ------------------- */
-.done-board,
-.music-board {
+/* ---------- things i have done — the ledger -------------------------------- */
+.done-board {
   position: relative;
   margin-top: 2.8rem;
   border: 1px solid var(--ink);
@@ -1084,9 +1083,7 @@ body.intro-done .home-hero > * {
 
 /* square corner ticks — same treatment as the now board */
 .done-board::before,
-.done-board::after,
-.music-board::before,
-.music-board::after {
+.done-board::after {
   content: "";
   position: absolute;
   width: 11px;
@@ -1094,11 +1091,8 @@ body.intro-done .home-hero > * {
 }
 .done-board::before { top: -1px; left: -1px; border-top: 3px solid var(--accent); border-left: 3px solid var(--accent); }
 .done-board::after  { bottom: -1px; right: -1px; border-bottom: 3px solid var(--accent); border-right: 3px solid var(--accent); }
-.music-board::before { top: -1px; left: -1px; border-top: 3px solid var(--accent); border-left: 3px solid var(--accent); }
-.music-board::after  { bottom: -1px; right: -1px; border-bottom: 3px solid var(--accent); border-right: 3px solid var(--accent); }
 
-.done-head,
-.music-head {
+.done-head {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -1108,8 +1102,7 @@ body.intro-done .home-hero > * {
   border-bottom: 1px solid var(--line);
 }
 
-.done-head-title,
-.music-head-title {
+.done-head-title {
   font-family: var(--mono);
   font-size: 0.72rem;
   font-weight: 700;
@@ -1118,8 +1111,7 @@ body.intro-done .home-hero > * {
   color: var(--accent);
 }
 
-.done-head-meta,
-.music-head-meta {
+.done-head-meta {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
@@ -1127,24 +1119,24 @@ body.intro-done .home-hero > * {
 }
 
 /* one entry per row: index — title, chips tucked underneath */
-.done-row,
-.music-row {
+.done-row {
   display: grid;
   grid-template-columns: auto 1fr;
   align-items: baseline;
   gap: 0.5rem 1.1rem;
   padding: 1.35rem 1.5rem;
 }
-.done-row + .done-row, .music-row + .music-row { border-top: 1px solid var(--line); }
-.done-row:hover, .music-row:hover { background: var(--card); }
+.done-row + .done-row { border-top: 1px solid var(--line); }
+.done-row:hover { background: var(--card); }
 
-.done-idx, .music-idx { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); }
+.done-idx { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); }
 
-.done-title, .music-title { font-size: 1.28rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
+.done-title { font-size: 1.28rem; font-weight: 700; letter-spacing: -0.015em; line-height: 1.25; }
 
-.done-meta, .music-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; row-gap: 0.45rem; margin-top: 0.55rem; }
+.done-meta { display: flex; align-items: center; flex-wrap: wrap; gap: 0.6rem; row-gap: 0.45rem; margin-top: 0.55rem; }
 .done-date { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); text-transform: uppercase; white-space: nowrap; }
-.done-note, .music-note { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.9rem; max-width: 40em; }
+.done-by { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+.done-note { margin: 0.45rem 0 0; color: var(--muted); font-size: 0.9rem; max-width: 40em; }
 
 /* the finished mark */
 .done-check {
@@ -1154,14 +1146,151 @@ body.intro-done .home-hero > * {
   color: var(--accent);
 }
 
-/* the music mark + artist line */
-.music-mark {
+/* ---------- things i have done — optional wiki layout ---------------------- */
+.done-view-bar {
+  margin-top: 2.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+.done-view-bar::before {
+  content: "view";
+  margin-right: 0.25rem;
   font-family: var(--mono);
-  font-weight: 700;
-  font-size: 0.9rem;
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+section.page.is-wiki { max-width: 74rem; }
+
+.wiki {
+  margin-top: 2.6rem;
+  display: grid;
+  grid-template-columns: 13rem minmax(0, 1fr);
+  gap: 2.8rem;
+  align-items: start;
+}
+
+.wiki-side {
+  position: sticky;
+  top: 2rem;
+  padding-left: 1.1rem;
+  border-left: 1px solid var(--line);
+}
+.wiki-side-title {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
   color: var(--accent);
 }
-.music-by { font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+.wiki-side-nav { margin-top: 0.9rem; display: flex; flex-direction: column; }
+.wiki-side-nav a {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  font-size: 0.92rem;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+.wiki-side-nav a span {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  color: var(--muted);
+  opacity: 0.8;
+}
+.wiki-side-nav a:hover { color: var(--accent); border-color: var(--line); }
+.wiki-side-foot {
+  margin-top: 1.2rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  opacity: 0.8;
+}
+
+.wiki-body { min-width: 0; }
+.wiki-section { scroll-margin-top: 2.5rem; }
+.wiki-section + .wiki-section { margin-top: 3.4rem; }
+.wiki-sec-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px solid var(--ink);
+}
+.wiki-sec-kicker {
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.wiki-sec-head h2 {
+  margin-top: 0.35rem;
+  font-size: 1.55rem;
+  letter-spacing: -0.01em;
+}
+.wiki-sec-count {
+  padding-bottom: 0.25rem;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.wiki-grid {
+  margin-top: 1.2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0.9rem;
+}
+.wiki-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1.05rem 1.15rem 1rem;
+  border: 1px solid var(--line);
+  background: var(--card);
+  transition: border-color 0.15s ease;
+}
+.wiki-card:hover { border-color: var(--accent); }
+.wiki-card-kicker {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.wiki-card-title { font-size: 1.02rem; font-weight: 700; line-height: 1.32; letter-spacing: -0.005em; }
+.wiki-card-by { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.05em; color: var(--muted); }
+.wiki-card-note { margin-top: 0.1rem; color: var(--muted); font-size: 0.86rem; }
+.wiki-card-date {
+  margin-top: auto;
+  padding-top: 0.7rem;
+  font-family: var(--mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* glass themes: the cards become frosted panes like the rest of the site */
+html[data-theme="mint-glass"] .wiki-card,
+html[data-theme="liquid-glass"] .wiki-card {
+  border-radius: 22px;
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(30px) saturate(2);
+  backdrop-filter: blur(30px) saturate(2);
+}
+
+
 
 /* ---------- 404 ------------------------------------------------------------- */
 .home-title {
@@ -1221,9 +1350,31 @@ body.intro-done .home-hero > * {
   /* keep small-screen text tidy: no mid-phrase breaks in meta rows */
   .now-by { white-space: nowrap; }
   .now-item { overflow-wrap: anywhere; }
-  .done-title, .music-title { font-size: 1.18rem; }
-  .done-meta, .music-meta { align-items: flex-start; }
-  .done-check, .music-mark { line-height: 1.5; }
+  .done-title { font-size: 1.18rem; }
+  .done-meta { align-items: flex-start; }
+  .done-check { line-height: 1.5; }
+
+  /* wiki view collapses: sidebar turns into a row of jump chips */
+  .wiki { grid-template-columns: 1fr; gap: 1.8rem; }
+  .wiki-side {
+    position: static;
+    padding-left: 0;
+    border-left: 0;
+  }
+  .wiki-side-nav {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-top: 0.7rem;
+  }
+  .wiki-side-nav a {
+    gap: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px solid var(--line);
+  }
+  .wiki-side-foot { display: none; }
+  .wiki-sec-head h2 { font-size: 1.35rem; }
+  .wiki-grid { grid-template-columns: 1fr; }
 
   .hero-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -1375,8 +1526,7 @@ html[data-theme="mint-glass"] .theme-menu {
 html[data-theme="mint-glass"] .now-board {
   border-radius: 22px;
 }
-html[data-theme="mint-glass"] .done-board,
-html[data-theme="mint-glass"] .music-board {
+html[data-theme="mint-glass"] .done-board {
   border-radius: 22px;
   overflow: hidden;
 }
@@ -1399,9 +1549,7 @@ html[data-theme="mint-glass"] .settings-panel::after,
 html[data-theme="mint-glass"] .now-board::before,
 html[data-theme="mint-glass"] .now-board::after,
 html[data-theme="mint-glass"] .done-board::before,
-html[data-theme="mint-glass"] .done-board::after,
-html[data-theme="mint-glass"] .music-board::before,
-html[data-theme="mint-glass"] .music-board::after {
+html[data-theme="mint-glass"] .done-board::after {
   content: none;
 }
 

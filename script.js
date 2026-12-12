@@ -403,25 +403,71 @@
       : '<p class="empty">Nothing shared yet — soon.</p>';
   };
 
-  /* --- completed media ----------------------------------------------------- */
-  const COMPLETED_LIST = typeof COMPLETED === "undefined" ? [] : COMPLETED;
+  /* --- things i have done: watched + music + creations ---------------------- */
+  let doneView = "ledger";
+  try {
+    if (localStorage.getItem("xphinx-done-view") === "wiki") doneView = "wiki";
+  } catch (e) { /* storage off — keep the default */ }
+
+  const applyDoneView = () => {
+    const section = document.querySelector('section[data-view="completed"]');
+    const board = $("#completedList");
+    const wiki = $("#completedWiki");
+    if (!section || !board || !wiki) return;
+    const isWiki = doneView === "wiki";
+    section.classList.toggle("is-wiki", isWiki);
+    board.hidden = isWiki;
+    wiki.hidden = !isWiki;
+    document.querySelectorAll(".done-view-btn").forEach((b) => {
+      const on = b.dataset.doneView === doneView;
+      b.classList.toggle("is-active", on);
+      b.setAttribute("aria-pressed", String(on));
+    });
+  };
+
+  const setDoneView = (v) => {
+    doneView = v === "wiki" ? "wiki" : "ledger";
+    try { localStorage.setItem("xphinx-done-view", doneView); } catch (e) { /* ignore */ }
+    applyDoneView();
+  };
 
   const renderCompleted = () => {
     const board = $("#completedList");
-    if (!board) return;
+    const wiki = $("#completedWiki");
+    if (!board || !wiki) return;
     const pad = (n) => String(n).padStart(2, "0");
+
+    const watched = typeof COMPLETED === "undefined" ? [] : COMPLETED;
+    const archive = typeof MUSIC === "undefined" ? [] : MUSIC;
+    const listening = (typeof NOW === "undefined" ? [] : NOW)
+      .filter((n) => n.cat === "Listening")
+      .map((n) => ({ type: "music", title: n.item, by: n.by, note: n.note }));
+    const seen = new Set();
+    const music = listening.concat(archive)
+      .filter((m) => {
+        const key = m.title.toLowerCase();
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      })
+      .map((m) => ({ type: "music", title: m.title, by: m.by, date: m.date, note: m.note }));
+    const made = typeof CREATIONS === "undefined" ? [] : CREATIONS.map((c) => ({ type: c.type || "app", title: c.title, date: c.date, note: c.note }));
+    const items = watched.concat(music, made);
+
     const count = $("#completedCount");
     if (count) {
       count.textContent =
-        COMPLETED_LIST.length + " entr" + (COMPLETED_LIST.length === 1 ? "y" : "ies") + " so far";
+        items.length + " entr" + (items.length === 1 ? "y" : "ies") + " so far";
     }
+
+    /* --- ledger view: one row per entry ---------------------------------- */
     board.innerHTML =
       '<header class="done-head">' +
-        '<p class="done-head-title">watched &amp; finished</p>' +
-        '<p class="done-head-meta">' + pad(COMPLETED_LIST.length) + " logged</p>" +
+        '<p class="done-head-title">watched &amp; made</p>' +
+        '<p class="done-head-meta">' + pad(items.length) + " logged</p>" +
       "</header>" +
-      (COMPLETED_LIST.length
-        ? COMPLETED_LIST.map((c, i) => {
+      (items.length
+        ? items.map((c, i) => {
             const chips = [c.season, c.type].filter(Boolean)
               .map((t) => '<span class="chip">' + esc(t) + "</span>").join("");
             return (
@@ -430,6 +476,7 @@
                 "<div>" +
                   '<h2 class="done-title">' + esc(c.title) + "</h2>" +
                   '<div class="done-meta"><span class="done-check" aria-label="completed">✓</span>' +
+                  (c.by ? '<span class="done-by">by ' + esc(c.by) + "</span>" : "") +
                   (c.date ? '<time class="done-date" datetime="' + esc(c.date) + '">' + esc(fmtDate(c.date)) + "</time>" : "") +
                   chips + "</div>" +
                   (c.note ? '<p class="done-note">' + esc(c.note) + "</p>" : "") +
@@ -438,42 +485,59 @@
             );
           }).join("")
         : '<p class="empty">Nothing finished yet — or nothing written down.</p>');
-  };
 
-  /* --- music archive ------------------------------------------------------- */
-  const MUSIC_LIST = typeof MUSIC === "undefined" ? [] : MUSIC;
+    /* --- wiki view: docs-style sidebar + card sections -------------------- */
+    const sections = [
+      { id: "watching", label: "Watching", kicker: "movies, shows & anime", list: watched },
+      { id: "listening", label: "Listening", kicker: "songs on repeat", list: music },
+      { id: "made", label: "Made", kicker: "apps & projects", list: made }
+    ].filter((s) => s.list.length);
 
-  const renderMusic = () => {
-    const board = $("#musicList");
-    if (!board) return;
-    const pad = (n) => String(n).padStart(2, "0");
-    const count = $("#musicCount");
-    if (count) {
-      count.textContent =
-        MUSIC_LIST.length + " song" + (MUSIC_LIST.length === 1 ? "" : "s") + " on the shelf";
-    }
-    board.innerHTML =
-      '<header class="music-head">' +
-        '<p class="music-head-title">songs i&#39;ve had on repeat</p>' +
-        '<p class="music-head-meta">' + pad(MUSIC_LIST.length) + " logged</p>" +
-      "</header>" +
-      (MUSIC_LIST.length
-        ? MUSIC_LIST.map((m, i) => {
-            return (
-              '<article class="music-row">' +
-                '<span class="music-idx">' + pad(i + 1) + "</span>" +
-                "<div>" +
-                  '<h2 class="music-title">' + esc(m.title) + "</h2>" +
-                  '<div class="music-meta"><span class="music-mark" aria-hidden="true">&#9834;</span>' +
-                  (m.by ? '<span class="music-by">by ' + esc(m.by) + "</span>" : "") +
-                  (m.date ? '<time class="done-date" datetime="' + esc(m.date) + '">' + esc(fmtDate(m.date)) + "</time>" : "") +
+    const wikiCard = (c) => {
+      const kicker = [c.season, c.type].filter(Boolean).join(" · ");
+      return (
+        '<article class="wiki-card">' +
+          '<p class="wiki-card-kicker">' + esc(kicker) + "</p>" +
+          '<h3 class="wiki-card-title">' + esc(c.title) + "</h3>" +
+          (c.by ? '<p class="wiki-card-by">by ' + esc(c.by) + "</p>" : "") +
+          (c.note ? '<p class="wiki-card-note">' + esc(c.note) + "</p>" : "") +
+          (c.date
+            ? '<p class="wiki-card-date"><time datetime="' + esc(c.date) + '">' + esc(fmtDate(c.date)) + "</time></p>"
+            : "") +
+        "</article>"
+      );
+    };
+
+    wiki.innerHTML = items.length
+      ? '<div class="wiki">' +
+          '<aside class="wiki-side">' +
+            '<p class="wiki-side-title">On this page</p>' +
+            '<nav class="wiki-side-nav">' +
+              sections.map((s) =>
+                '<a href="#done-' + s.id + '" data-wiki-target="done-' + s.id + '">' +
+                  esc(s.label) + "<span>" + pad(s.list.length) + "</span></a>"
+              ).join("") +
+            "</nav>" +
+            '<p class="wiki-side-foot">' + items.length + " entries · kept by hand</p>" +
+          "</aside>" +
+          '<div class="wiki-body">' +
+            sections.map((s) =>
+              '<section class="wiki-section" id="done-' + s.id + '">' +
+                '<header class="wiki-sec-head">' +
+                  "<div>" +
+                    '<p class="wiki-sec-kicker">' + esc(s.kicker) + "</p>" +
+                    "<h2>" + esc(s.label) + "</h2>" +
                   "</div>" +
-                  (m.note ? '<p class="music-note">' + esc(m.note) + "</p>" : "") +
-                "</div>" +
-              "</article>"
-            );
-          }).join("")
-        : '<p class="empty">Nothing here yet — the playlist is warming up.</p>');
+                  '<span class="wiki-sec-count">' + pad(s.list.length) + "</span>" +
+                "</header>" +
+                '<div class="wiki-grid">' + s.list.map(wikiCard).join("") + "</div>" +
+              "</section>"
+            ).join("") +
+          "</div>" +
+        "</div>"
+      : '<p class="empty">Nothing finished yet — or nothing written down.</p>';
+
+    applyDoneView();
   };
 
   /* --- now status board ---------------------------------------------------- */
@@ -502,7 +566,7 @@
         );
       }).join("") +
       '<footer class="now-foot">' +
-        '<a href="#/completed">Everything I\'ve finished&nbsp;watching&nbsp;→</a>' +
+        '<a href="#/done">Everything I\'ve done&nbsp;→</a>' +
       "</footer>";
   };
 
@@ -555,14 +619,10 @@
       show("now");
       setTitle("Now");
       renderNow();
-    } else if (parts[0] === "completed") {
+    } else if (parts[0] === "done" || parts[0] === "completed") {
       show("completed");
-      setTitle("Completed");
+      setTitle("Things I Have Done");
       renderCompleted();
-    } else if (parts[0] === "music") {
-      show("music");
-      setTitle("Music Archive");
-      renderMusic();
     } else if (parts[0] === "about") {
       show("about");
       setTitle("About");
@@ -601,6 +661,26 @@
         else activeTags.splice(i, 1);
       }
       renderWriting();
+    });
+  }
+
+  /* --- things i have done: layout switcher + wiki jump links ---------------- */
+  const doneViewBar = $(".done-view-bar");
+  if (doneViewBar) {
+    doneViewBar.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-done-view]");
+      if (btn) setDoneView(btn.dataset.doneView);
+    });
+  }
+
+  const doneWikiBox = $("#completedWiki");
+  if (doneWikiBox) {
+    doneWikiBox.addEventListener("click", (e) => {
+      const link = e.target.closest("[data-wiki-target]");
+      if (!link) return;
+      e.preventDefault();
+      const target = document.getElementById(link.dataset.wikiTarget);
+      if (target) target.scrollIntoView({ behavior: "smooth", block: "start" });
     });
   }
 

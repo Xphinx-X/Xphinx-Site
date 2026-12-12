@@ -174,22 +174,16 @@
       <header class="page-head">
         <a class="back-link" href="#/now">← now</a>
         <p class="page-tag">the ledger</p>
-        <h1>Completed</h1>
+        <h1>Things I Have Done</h1>
         <p class="view-sub"><span class="count" id="completedCount"></span></p>
       </header>
+      <div class="done-view-bar" role="group" aria-label="Layout for this page">
+        <button type="button" class="chip chip-btn done-view-btn" data-done-view="ledger" aria-pressed="true">ledger</button>
+        <button type="button" class="chip chip-btn done-view-btn" data-done-view="wiki" aria-pressed="false">wiki</button>
+      </div>
       <div class="done-board" id="completedList"></div>
+      <div class="done-wiki" id="completedWiki" hidden></div>
       <noscript><p class="empty">JavaScript is off, so the list can't render.</p></noscript>
-    </section>
-
-    <section class="page" data-view="music" hidden>
-      <header class="page-head">
-        <a class="back-link" href="#/about">← about</a>
-        <p class="page-tag">on repeat</p>
-        <h1>Music Archive</h1>
-        <p class="view-sub"><span class="count" id="musicCount"></span></p>
-      </header>
-      <div class="music-board" id="musicList"></div>
-      <noscript><p class="empty">JavaScript is off, so the archive can't render.</p></noscript>
     </section>
 
     <section class="page" data-view="about" hidden>
@@ -206,8 +200,7 @@
           <li><a href="#/writing">Writing</a><span class="link-hint"> — long-form posts</span></li>
           <li><a href="#/shared">Shared</a><span class="link-hint"> — links &amp; small finds</span></li>
           <li><a href="#/now">Now</a><span class="link-hint"> — what I'm up to</span></li>
-          <li><a href="#/completed">Completed</a><span class="link-hint"> — everything I've finished watching</span></li>
-          <li><a href="#/music">Music Archive</a><span class="link-hint"> — songs I've had on repeat</span></li>
+          <li><a href="#/done">Things I Have Done</a><span class="link-hint"> — shows, music, movies &amp; apps I've made</span></li>
         </ul>
         <h2>Say hello</h2>
         <ul class="link-list">

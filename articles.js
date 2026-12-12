@@ -63,15 +63,17 @@ const ARTICLES = [
 const SHARED = [];
 
 /* ==========================================================================
-    COMPLETED — media I've finished watching.
-    Feeds the /completed page, linked from the /now page.
-    Add a { ... } block for each one:
-         type  — a one-word label: live action / anime / movie / documentary
-         title — the show or movie
-         season— optional: which season, or leave it out for films
-         date  — optional: "YYYY-MM-DD", the day you finished it
-         note  — optional one-line thought
-    ========================================================================== */
+   COMPLETED — things I've finished watching.
+   Feeds the "Things I Have Done" page (#/done), linked from the /now page.
+   Add a { ... } block for each one:
+        type  — a one-word label: live action / anime / movie / documentary
+        title — the show or movie
+        season— optional: which season, or leave it out for films
+        date  — optional: "YYYY-MM-DD", the day you finished it
+        note  — optional one-line thought
+   Songs from MUSIC and apps from CREATIONS are listed on the same page
+   automatically — no need to repeat them here.
+   ========================================================================== */
 
 const COMPLETED = [
   { type: "movie", title: "The End of Oak Street (2026)", date: "2026-10-29" },
@@ -91,17 +93,16 @@ const COMPLETED = [
    ========================================================================== */
 
 const NOW = [
-  { cat: "Listening", item: "Bullseye", by: "Icey AK, Rarin",
-    note: "Listening this currently" },
-  { cat: "Creating",  item: "Android Native Custom Music Player",
-    note: "Added Themes Settings" },
-  { cat: "Creating",  item: "Android Native Discord Client",
-    note: "Created the base and added login methods" }
+  { cat: "Listening", item: "Luna", by: "Gafur",
+    note: "vibey russian song" },
+  { cat: "Creating",  item: "Chagram",
+    note: "Creating my personal Cross platform chatting app" }
 ];
 
 /* ==========================================================================
-   MUSIC ARCHIVE — songs I've had on repeat. Feeds the /music page,
-   linked from the About page (All pages list).
+   MUSIC — songs I've had on repeat. Listed on the "Things I Have Done"
+   page (#/done) under Listening, alongside anything in NOW with
+   cat: "Listening".
    Add a { ... } block for each song:
         title — the song
         by    — the artist(s)
@@ -111,4 +112,18 @@ const NOW = [
 
 const MUSIC = [
   { title: "你的眼神 - Type Beat版", by: "音乐山" }
+];
+
+/* ==========================================================================
+   CREATIONS — apps and projects I've built. Also shown on the
+   "Things I Have Done" page (#/done), under the label "app".
+   Add a { ... } block for each one:
+        title — the app or project
+        type  — optional: leave it out and it shows as "app"
+        date  — optional: "YYYY-MM-DD"
+        note  — optional one-line description
+   ========================================================================== */
+
+const CREATIONS = [
+  { title: "Chagram", note: "My personal Cross platform chatting app" }
 ];
