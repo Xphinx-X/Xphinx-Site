@@ -431,12 +431,7 @@
     applyDoneView();
   };
 
-  const renderCompleted = () => {
-    const board = $("#completedList");
-    const wiki = $("#completedWiki");
-    if (!board || !wiki) return;
-    const pad = (n) => String(n).padStart(2, "0");
-
+  const doneEntries = () => {
     const watched = typeof COMPLETED === "undefined" ? [] : COMPLETED;
     const archive = typeof MUSIC === "undefined" ? [] : MUSIC;
     const listening = (typeof NOW === "undefined" ? [] : NOW)
@@ -452,7 +447,16 @@
       })
       .map((m) => ({ type: "music", title: m.title, by: m.by, date: m.date, note: m.note }));
     const made = typeof CREATIONS === "undefined" ? [] : CREATIONS.map((c) => ({ type: c.type || "app", title: c.title, date: c.date, note: c.note }));
-    const items = watched.concat(music, made);
+    return { watched, music, made, items: watched.concat(music, made) };
+  };
+
+  const renderCompleted = () => {
+    const board = $("#completedList");
+    const wiki = $("#completedWiki");
+    if (!board || !wiki) return;
+    const pad = (n) => String(n).padStart(2, "0");
+
+    const { watched, music, made, items } = doneEntries();
 
     const count = $("#completedCount");
     if (count) {
@@ -538,6 +542,28 @@
       : '<p class="empty">Nothing finished yet — or nothing written down.</p>';
 
     applyDoneView();
+  };
+
+  /* --- about: the page directory ------------------------------------------- */
+  const renderAboutCounts = () => {
+    const units = {
+      writing: ["post", "posts"],
+      shared: ["item", "items"],
+      now: ["entry", "entries"],
+      done: ["entry", "entries"]
+    };
+    const totals = {
+      writing: POSTS.length,
+      shared: SHARES.length,
+      now: typeof NOW === "undefined" ? 0 : NOW.length,
+      done: doneEntries().items.length
+    };
+    document.querySelectorAll("[data-count]").forEach((el) => {
+      const key = el.dataset.count;
+      if (!(key in totals)) return;
+      const n = totals[key];
+      el.textContent = n + " " + (units[key] || ["entry", "entries"])[n === 1 ? 0 : 1];
+    });
   };
 
   /* --- now status board ---------------------------------------------------- */
@@ -626,6 +652,7 @@
     } else if (parts[0] === "about") {
       show("about");
       setTitle("About");
+      renderAboutCounts();
     } else {
       show404();
     }
